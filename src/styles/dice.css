@@ -1,0 +1,70 @@
+/* ── DieCube styles (copied & adapted from provided CSS) ── */
+.diecube {
+  --size: 110px;
+  --perspective: calc(var(--size) * 4);
+  --dicecolor: #1e3a5f;
+  --cornercolor: #0d1f33;
+  --bordercolor: #2a4a6b;
+  --cornerradius: calc(var(--size) * 0.18);
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+  background: transparent;
+  margin: calc(var(--size) * 0.25) calc(var(--size) * 0.3) calc(var(--size) * 0.5) calc(var(--size) * 0.3);
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: perspective(var(--perspective));
+  transform-origin: 50% 50% calc(var(--size) / 2);
+  cursor: pointer;
+  overflow: visible;
+  user-select: none;
+  border: 0 none;
+  border-radius: var(--cornerradius);
+}
+
+.dieface {
+  height: var(--size);
+  width: var(--size);
+  position: absolute;
+  left: 0; 
+  top: 0;
+  display: block;
+  border: 2px solid var(--bordercolor);
+  border-radius: 0;
+  box-shadow: 1px 1px 1px var(--bordercolor), -1px -1px 1px var(--bordercolor);
+  transform-style: preserve-3d;
+  overflow: visible;
+  background: var(--dicecolor);
+  background: radial-gradient(ellipse at center, var(--dicecolor) 0%, var(--dicecolor) 35%, var(--cornercolor) 80%, var(--bordercolor) 100%);
+  opacity: 1;
+}
+
+.dieface--back   { transform: rotateX(180deg);   transform-origin: right; }
+.dieface--right  { transform: rotateY(90deg);    transform-origin: right; }
+.dieface--left   { transform: rotateY(-90deg);   transform-origin: left; }
+.dieface--bottom { transform: rotateX(-90deg);   transform-origin: bottom; }
+.dieface--top    { transform: rotateX(90deg);    transform-origin: top; }
+.dieface--front  { transform: translateZ(var(--size)); transform-origin: top; }
+
+.dot {
+  position: absolute;
+  width: 21%; 
+  height: 21%;
+  background: radial-gradient(#8ac, #3af);
+  border-radius: 50%;
+  border: 2px solid rgba(100,180,255,0.3);
+  --dotmargin: var(--cornerradius);
+  --dotmid: 40%;
+  box-shadow: 0 0 6px rgba(100,200,255,0.6);
+}
+
+.dot--1 { left: var(--dotmargin); top: var(--dotmargin); }
+.dot--2 { left: var(--dotmid);    top: var(--dotmargin); }
+.dot--3 { right: var(--dotmargin); top: var(--dotmargin); }
+.dot--4 { left: var(--dotmargin); top: var(--dotmid); }
+.dot--5 { left: var(--dotmid);    top: var(--dotmid); }
+.dot--6 { right: var(--dotmargin); top: var(--dotmid); }
+.dot--7 { left: var(--dotmargin); bottom: var(--dotmargin); }
+.dot--8 { left: var(--dotmid);    bottom: var(--dotmargin); }
+.dot--9 { right: var(--dotmargin); bottom: var(--dotmargin); }

@@ -1,0 +1,170 @@
+/* ── Controls Panel ── */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.controls-panel h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.field-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.number-input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  width: 80px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.number-input:focus { 
+  border-color: var(--accent); 
+}
+
+.roll-btn {
+  background: linear-gradient(135deg, var(--accent) 0%, #a07840 100%);
+  border: none;
+  color: #0d0d0f;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(200,169,110,0.25);
+  text-transform: uppercase;
+}
+
+.roll-btn:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 28px rgba(200,169,110,0.4); 
+}
+
+.roll-btn:active { 
+  transform: translateY(0); 
+}
+
+.flat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.flat-toggle input { 
+  display: none; 
+}
+
+.toggle-track {
+  width: 40px; 
+  height: 22px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.flat-toggle input:checked ~ .toggle-track { 
+  background: var(--accent2); 
+  border-color: var(--accent2); 
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px; 
+  left: 2px;
+  width: 16px; 
+  height: 16px;
+  background: var(--text);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.flat-toggle input:checked ~ .toggle-track .toggle-thumb { 
+  transform: translateX(18px); 
+}
+
+.toggle-label { 
+  font-size: 0.8rem; 
+  color: var(--text); 
+}
+
+.slider-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.6rem; 
+}
+
+.slider-row { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.3rem; 
+}
+
+.slider-meta { 
+  display: flex; 
+  justify-content: space-between; 
+}
+
+.slider-val {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; 
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(200,169,110,0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px; 
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: none;
+}
